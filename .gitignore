@@ -1,0 +1,58 @@
+# ============================================================
+#  Secretos y credenciales — NUNCA subir
+# ============================================================
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+secrets.toml
+.streamlit/secrets.toml
+
+# ============================================================
+#  Datos — la base de datos no se versiona (se regenera)
+# ============================================================
+*.db
+*.sqlite
+*.sqlite3
+data/
+test.db
+
+# ============================================================
+#  Entorno virtual y dependencias
+# ============================================================
+venv/
+.venv/
+env/
+ENV/
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+build/
+dist/
+*.egg-info/
+
+# ============================================================
+#  Documentos internos / planeación (contienen datos personales)
+# ============================================================
+Sources/
+
+# ============================================================
+#  Artefactos del sistema operativo / editores
+# ============================================================
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# ============================================================
+#  Notebooks / logs / temporales
+# ============================================================
+.ipynb_checkpoints/
+*.log
+*.tmp

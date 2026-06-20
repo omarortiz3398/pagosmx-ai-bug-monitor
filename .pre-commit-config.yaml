@@ -1,0 +1,26 @@
+# Ganchos de pre-commit para evitar fugas de secretos y datos antes de cada commit.
+# Instalación:
+#   pip install pre-commit
+#   pre-commit install
+# Ejecutar manualmente sobre todo el repo:
+#   pre-commit run --all-files
+
+repos:
+  # 1. Detección de secretos (API keys, tokens, contraseñas)
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.18.4
+    hooks:
+      - id: gitleaks
+
+  # 2. Higiene general de archivos
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.6.0
+    hooks:
+      - id: check-added-large-files     # bloquea archivos grandes (p. ej. .db)
+        args: ["--maxkb=2000"]
+      - id: detect-private-key          # bloquea llaves privadas
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+      - id: check-merge-conflict
+      - id: check-yaml
+      - id: check-json
